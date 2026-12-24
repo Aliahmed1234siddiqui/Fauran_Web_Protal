@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Theme tokens - the same teal + peach palette as the Fauran admin portal.
+   Light is the default; <html data-theme="dark"> switches everything.
+   (--rgb-* are the same colours as channels, so Tailwind can do bg-brand/20 etc.)
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --brand: #0d8577; --brand-strong: #0a6459; --accent: #fdae8b; --accent-strong: #a9532f;
+  --cta-gradient: linear-gradient(135deg, #14a090 0%, #0d8577 55%, #0a6459 100%);
+  --hero-gradient: linear-gradient(160deg, #0f8f80 0%, #0b6e63 55%, #095a51 100%);
+  --cta-shadow: 0 10px 20px -8px rgba(13, 133, 119, 0.5);
+  --bg: #f4f7f6; --surface: #ffffff; --surface-2: #f8faf9; --surface-3: #ecf2f0;
+  --border: #e2eae7; --border-strong: #cdd9d5;
+  --text: #14211f; --text-2: #5e6865; --text-3: #9aa29f;
+  --ring: 0 0 0 3px rgba(13, 133, 119, 0.22);
+  --shadow-xs: 0 1px 2px rgba(10, 60, 52, 0.04);
+  --shadow-sm: 0 1px 3px rgba(10, 60, 52, 0.04), 0 8px 24px rgba(10, 60, 52, 0.05);
+  --shadow-md: 0 12px 32px rgba(10, 60, 52, 0.1), 0 2px 6px rgba(10, 60, 52, 0.05);
+
+  --rgb-bg: 244 247 246; --rgb-surface: 255 255 255; --rgb-surface-2: 248 250 249; --rgb-surface-3: 236 242 240;
+  --rgb-border: 226 234 231; --rgb-border-strong: 205 217 213;
+  --rgb-text: 20 33 31; --rgb-text-2: 94 104 101; --rgb-text-3: 154 162 159;
+  --rgb-brand: 13 133 119; --rgb-brand-strong: 10 100 89; --rgb-brand-solid: 13 133 119; --rgb-accent: 253 174 139;
+  --rgb-success: 36 153 90; --rgb-warning: 194 106 18; --rgb-danger: 214 69 58;
+  --bottom: 0px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --brand: #3cc7b6; --brand-strong: #62d6c8; --accent: #ffa58a; --accent-strong: #ffbba6;
+  --cta-gradient: linear-gradient(135deg, #3cc7b6 0%, #14a395 60%, #0f8a7e 100%);
+  --hero-gradient: linear-gradient(160deg, #0e6f65 0%, #0a554d 55%, #083f39 100%);
+  --cta-shadow: 0 10px 22px -8px rgba(20, 163, 149, 0.45);
+  --bg: #0f1413; --surface: #161c1b; --surface-2: #1b2220; --surface-3: #222a28;
+  --border: #29322f; --border-strong: #36403d;
+  --text: #f1f2ef; --text-2: #b4bcb9; --text-3: #7d8783;
+  --ring: 0 0 0 3px rgba(60, 199, 182, 0.28);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  --rgb-bg: 15 20 19; --rgb-surface: 22 28 27; --rgb-surface-2: 27 34 32; --rgb-surface-3: 34 42 40;
+  --rgb-border: 41 50 47; --rgb-border-strong: 54 64 61;
+  --rgb-text: 241 242 239; --rgb-text-2: 180 188 185; --rgb-text-3: 125 135 131;
+  --rgb-brand: 60 199 182; --rgb-brand-strong: 98 214 200; --rgb-brand-solid: 15 138 126; --rgb-accent: 255 165 138;
+  --rgb-success: 79 201 133; --rgb-warning: 243 166 74; --rgb-danger: 242 112 95;
+}
+@media (max-width: 640px) { :root { --bottom: 66px; } }
+
+@layer base {
+  html { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  body { @apply bg-app text-ink font-sans antialiased; font-size: 14px; font-feature-settings: "tnum" 1, "cv11" 1; min-width: 320px; }
+  h1, h2, h3 { @apply font-display font-bold text-ink; letter-spacing: -0.02em; }
+  ::selection { background: rgb(var(--rgb-brand) / 0.2); }
+  :focus-visible { outline: none; box-shadow: var(--ring); border-radius: 8px; }
+  input[type="radio"], input[type="checkbox"] { accent-color: var(--brand); }
+}
+
+@layer components {
+  .card { @apply rounded-card border border-line bg-card; box-shadow: var(--shadow-sm); min-width: 0; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .input { @apply w-full rounded-[14px] border border-line bg-card px-3.5 text-sm text-ink outline-none transition placeholder:text-ink-3; height: 42px; }
+  .input:hover { border-color: var(--border-strong); }
+  .input:focus { border-color: var(--brand); box-shadow: var(--ring); }
+  .input-group { @apply flex items-stretch overflow-hidden rounded-[14px] border border-line bg-card transition; }
+  .input-group:focus-within { border-color: var(--brand); box-shadow: var(--ring); }
+  .input-group .input { @apply rounded-none border-0; box-shadow: none; }
+  .input-affix { @apply grid place-items-center bg-surface2 px-3 text-ink-3; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent px-5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-55; height: 40px; letter-spacing: -0.1px; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn-lg { height: 48px; padding-inline: 1.6rem; font-size: 14.5px; }
+  .btn-primary { @apply btn text-white; background: var(--cta-gradient); box-shadow: var(--cta-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.05) saturate(1.05); }
+  .btn-ghost { @apply btn border-line bg-card text-ink; box-shadow: var(--shadow-xs); }
+  .btn-ghost:hover:not(:disabled) { @apply bg-surface2; border-color: var(--border-strong); }
+  .btn-amber { @apply btn; background: var(--accent); color: #5a2410; }
+  .btn-amber:hover:not(:disabled) { filter: brightness(0.96); }
+
+  .bg-hero { background: var(--hero-gradient); }
+}
+
+/* sign-in / sign-up split screen (same structure as the admin portal) */
+.login { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: var(--surface); }
+.login-art { position: relative; overflow: hidden; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: radial-gradient(900px 500px at 110% -10%, rgba(255, 176, 148, 0.55), transparent 55%), radial-gradient(700px 500px at -10% 110%, rgba(249, 139, 107, 0.4), transparent 60%), linear-gradient(150deg, #095e57, #0b766d 45%, #0f9488); }
+.login-art::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%); }
+.login-art > * { position: relative; }
+.login-art h2 { color: #fff; font-size: 38px; line-height: 1.12; font-weight: 800; letter-spacing: -1.2px; max-width: 520px; }
+.login-art h2 em { font-style: normal; color: #ffc4ad; }
+.login-art p { color: rgba(255, 255, 255, 0.76); max-width: 460px; margin-top: 14px; font-size: 15px; }
+.login-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 560px; }
+.login-cards div { padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); }
+.login-cards strong { display: block; font-size: 19px; font-weight: 800; }
+.login-cards span { font-size: 12px; color: rgba(255, 255, 255, 0.72); }
+.login-panel { position: relative; display: grid; place-items: center; padding: 40px 24px; background: var(--bg); }
+.login-form { width: 100%; max-width: 400px; }
+.login-form h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.8px; }
+.login-form > p { color: var(--text-2); margin: 6px 0 26px; }
+.login-form form { display: grid; gap: 16px; }
+.login-foot { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-3); display: flex; align-items: center; gap: 8px; }
+.login-switch { margin-top: 18px; text-align: center; font-size: 13.5px; color: var(--text-2); }
+.login-switch a, .login-switch button { color: var(--brand); font-weight: 700; }
+@media (max-width: 1100px) { .login { grid-template-columns: 1fr; } .login-art { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slidein { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop { from { transform: scale(.96) translateY(-4px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* delivery map pins (components/track/TrackMap.jsx) */
+.fm-pin { position: relative; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.35); color: #fff; font-weight: 800; font-size: 14px; }
+.fm-pin > span { transform: rotate(45deg); }
+.fm-pin-store { background: #0f766e; }
+.fm-pin-home { background: #e8590c; }
+.fm-pin-rider { background: #2563eb; }
+
+/* ---------- motion ---------- */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes badge { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(13, 133, 119, .45); } 100% { box-shadow: 0 0 0 14px rgba(13, 133, 119, 0); } }
+@keyframes stepper { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes gradient-pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes heart { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.skeleton { background: linear-gradient(90deg, rgb(var(--rgb-surface-3)) 25%, rgb(var(--rgb-surface-2)) 50%, rgb(var(--rgb-surface-3)) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.hero-animated { background-size: 200% 200%; animation: gradient-pan 14s ease infinite; }
+.float-slow { animation: floaty 7s ease-in-out infinite; }
+.float-slower { animation: floaty 10s ease-in-out infinite reverse; }
+.pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.heart-pop { animation: heart .35s ease-out; }
+.page-in { animation: rise .45s cubic-bezier(.2, .8, .2, 1) both; }

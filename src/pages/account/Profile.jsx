@@ -105,28 +105,54 @@ function DetailsForm({ profile }) {
   );
 }
 
+/** Which password field a server message belongs to. */
+function passwordErrors(message) {
+  if (message === "Current password is incorrect") return { current: message };
+  if (message.startsWith("New password must be") || message.startsWith("The new password must be")) return { next: message };
+  if (message.startsWith("Missing required field")) {
+    return {
+      ...(message.includes("currentPassword") && { current: "Enter your current password" }),
+      ...(message.includes("newPassword") && { next: "Enter a new password" }),
+    };
+  }
+  return null;
+}
+
 function PasswordForm() {
   const [form, setForm] = useState({ current: "", next: "", confirm: "" });
+  const [errors, setErrors] = useState({});
   const change = useMutation({
     mutationFn: () => changePassword(form.current, form.next),
     onSuccess: () => {
       toast.success("Password changed");
       setForm({ current: "", next: "", confirm: "" });
     },
-    onError: (err) => toast.error(errorMessage(err)),
+    onError: (err) => {
+      const message = errorMessage(err);
+      const fields = passwordErrors(message);
+      if (fields) setErrors(fields);
+      else toast.error(message);
+    },
   });
   const mismatch = form.confirm && form.next !== form.confirm;
   const field = (key, label, auto) => (
     <div>
       <label className="label" htmlFor={`pw-${key}`}>{label}</label>
-      <input id={`pw-${key}`} type="password" className="input" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} autoComplete={auto} required minLength={key === "current" ? 1 : 6} />
+      <input id={`pw-${key}`} type="password" className="input" value={form[key]} onChange={(e) => { setForm({ ...form, [key]: e.target.value }); setErrors({ ...errors, [key]: undefined }); }} autoComplete={auto} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `pw-${key}-error` : undefined} />
+      {errors[key] && <p id={`pw-${key}-error`} role="alert" className="mt-1 text-xs font-semibold text-danger">{errors[key]}</p>}
     </div>
   );
   return (
     <form
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        if (!mismatch) change.mutate();
+        const found = {};
+        if (!form.current) found.current = "Enter your current password";
+        if (form.next.length < 6) found.next = "New password must be at least 6 characters";
+        if (!form.confirm) found.confirm = "Confirm your new password";
+        setErrors(found);
+        if (!Object.keys(found).length && !mismatch) change.mutate();
       }}
       className="card p-5 sm:p-6"
     >

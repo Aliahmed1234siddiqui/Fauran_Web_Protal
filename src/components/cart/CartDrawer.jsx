@@ -175,7 +175,7 @@ export default function CartDrawer() {
             <dl className="space-y-1 text-sm">
               <div className="flex justify-between"><dt>Subtotal ({count} item{count === 1 ? "" : "s"})</dt><dd className="font-semibold">{formatPKR(cart.subtotal)}</dd></div>
               {savings > 0 && <div className="flex justify-between text-brand"><dt className="flex items-center gap-1"><Tag className="h-3.5 w-3.5" aria-hidden /> You save</dt><dd className="font-semibold">{formatPKR(savings)}</dd></div>}
-              <div className="flex justify-between text-ink-2"><dt>Delivery</dt><dd>{cart.freeDelivery ? "Free" : "Worked out at checkout"}</dd></div>
+              <div className="flex justify-between text-ink-2"><dt>Delivery</dt><dd>{cart.freeDelivery ? "Free" : storeInfo?.store?.deliveryFee != null ? formatPKR(storeInfo.store.deliveryFee) : "Worked out at checkout"}</dd></div>
             </dl>
             {overMax && <p className="mt-2 text-sm text-danger">The maximum order is {formatPKR(cart.maxOrderAmount)}. Please remove something.</p>}
             {closed && <p className="mt-2 text-sm text-danger">The store is closed right now. Checkout opens when it does.</p>}

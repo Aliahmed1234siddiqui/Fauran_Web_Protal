@@ -67,6 +67,8 @@ export default function CheckoutPage() {
   const closed = storeInfo?.store?.isOpen === false;
   const ready = cart.canCheckout && !!addressId && !closed;
   const step = !addressId ? 1 : 2;
+  // The store's estimate is for the default address only; another address gets its fee when the order is placed.
+  const feeEstimate = addresses?.find((a) => a._id === addressId)?.isDefault ? storeInfo?.store?.deliveryFee : null;
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -141,7 +143,7 @@ export default function CheckoutPage() {
               </ul>
               <dl className="space-y-1 border-t pt-3 text-sm">
                 <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-semibold">{formatPKR(cart.subtotal)}</dd></div>
-                <div className="flex justify-between text-ink-2"><dt className="flex items-center gap-1"><Truck className="h-3.5 w-3.5" aria-hidden /> Delivery</dt><dd>{cart.freeDelivery ? "Free" : "Added when you place the order"}</dd></div>
+                <div className="flex justify-between text-ink-2"><dt className="flex items-center gap-1"><Truck className="h-3.5 w-3.5" aria-hidden /> Delivery</dt><dd>{cart.freeDelivery ? "Free" : feeEstimate != null ? formatPKR(feeEstimate) : "Added when you place the order"}</dd></div>
               </dl>
               {closed && <p className="mt-3 rounded-lg bg-danger/10 p-2 text-sm text-danger">{BRAND} is closed right now. Try again when it opens.</p>}
               {cart.amountToMinimum > 0 && <p className="mt-3 rounded-lg bg-warning/10 p-2 text-sm text-warning">Add {formatPKR(cart.amountToMinimum)} more (minimum {formatPKR(cart.minOrderAmount)}).</p>}

@@ -20,7 +20,9 @@ client.interceptors.response.use(
   async (error) => {
     const original = error.config;
     const is401 = error.response?.status === 401;
-    if (!is401 || !original || original._retry || original.url?.includes("/auth/")) return Promise.reject(error);
+    // a wrong current password is also a 401, but the session is fine: never refresh or sign out for it
+    const wrongPassword = error.response?.data?.message === "Current password is incorrect";
+    if (!is401 || wrongPassword || !original || original._retry || original.url?.includes("/auth/")) return Promise.reject(error);
 
     original._retry = true;
     try {

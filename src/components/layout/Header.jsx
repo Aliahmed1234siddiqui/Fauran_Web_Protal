@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { useUi } from "../../store/ui.js";
 import { useCart } from "../../hooks/useShop.js";
@@ -7,7 +7,24 @@ import Logo from "./Logo.jsx";
 import ProfileDropdown from "./ProfileDropdown.jsx";
 import LocationPill from "../location/LocationPill.jsx";
 
-/** Slim header: the logo on the left, and only three icons on the right: delivery address, cart and account. */
+const LINKS = [
+  { to: "/", label: "Shop", end: true },
+  { to: "/products", label: "Products" },
+  { to: "/track", label: "Track order" },
+  { to: "/orders", label: "My orders" },
+];
+
+const navClass = ({ isActive }) => `whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] font-semibold transition ${isActive ? "bg-brand/10 text-brand" : "text-ink-2 hover:bg-surface3 hover:text-ink"}`;
+
+function NavLinks({ label, className }) {
+  return (
+    <nav aria-label={label} className={className}>
+      {LINKS.map((l) => <NavLink key={l.to} to={l.to} end={l.end} className={navClass}>{l.label}</NavLink>)}
+    </nav>
+  );
+}
+
+/** Header: logo, page links, then delivery address, cart and account. Phones use the bottom tab bar instead of the links. */
 export default function Header() {
   const openCart = useUi((s) => s.openCart);
   const { data: cart } = useCart();
@@ -32,6 +49,8 @@ export default function Header() {
           <Logo tagline="Fresh groceries" />
         </Link>
 
+        <NavLinks label="Main" className="hidden items-center gap-1 lg:flex" />
+
         <div className="flex items-center gap-1.5 sm:gap-2.5">
           <LocationPill />
           <button data-cart-button onClick={openCart} className="relative grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-ink shadow-card transition hover:border-brand/50 hover:bg-surface3" aria-label={`Open cart, ${count} items`} title="Cart">
@@ -41,6 +60,8 @@ export default function Header() {
           <ProfileDropdown />
         </div>
       </div>
+      {/* tablets: not enough room beside the logo, so the links get their own row */}
+      <NavLinks label="Main tablet" className="hidden justify-center gap-1 border-t border-line px-4 py-1.5 sm:flex lg:hidden" />
     </header>
   );
 }
